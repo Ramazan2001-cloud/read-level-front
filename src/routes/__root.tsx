@@ -6,10 +6,11 @@ import { Navigation } from '@widgets/navigation'
 const RootLayout = () => {
 	const location = useLocation()
 	const isAuthPage = location.pathname === '/' || location.pathname === '/auth'
+	const isOnboardingPage = location.pathname === '/onboarding'
 
 	return (
 		<>
-			{!isAuthPage && (
+			{!isAuthPage && !isOnboardingPage && (
 				<>
 					<Navigation />
 					<hr />

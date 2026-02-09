@@ -1,73 +1,240 @@
-# React + TypeScript + Vite
+# 📚 ReadLevel Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Современное веб-приложение для отслеживания прогресса чтения и развития навыков грамотности. Проект построен на React с использованием архитектуры Feature-Sliced Design (FSD).
 
-Currently, two official plugins are available:
+## 🚀 Технологии
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** — библиотека для создания пользовательских интерфейсов
+- **TypeScript** — типизированный JavaScript для повышения надежности кода
+- **Vite** — быстрый сборщик и dev-сервер
+- **TanStack Router** — файловый роутинг с type-safety
+- **TanStack Query** — управление серверным состоянием
+- **Tailwind CSS 4** — utility-first CSS фреймворк
+- **i18next** — интернационализация (поддержка русского и английского языков)
+- **Heroicons** — набор иконок
 
-## React Compiler
+## 📁 Структура проекта
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Проект организован по методологии **Feature-Sliced Design (FSD)**:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── app/              # Инициализация приложения
+│   ├── providers.tsx # Провайдеры (React Query, Router)
+│   └── router.tsx    # Конфигурация роутера
+│
+├── routes/           # Роуты и страницы приложения
+│   ├── __root.tsx    # Корневой роут
+│   ├── index.tsx     # Главная страница (авторизация)
+│   ├── auth.tsx      # Страница авторизации
+│   ├── home.tsx      # Главная страница приложения
+│   ├── about.tsx      # Страница "О нас"
+│   └── onboarding/   # Страница онбординга
+│
+├── widgets/          # Виджеты (крупные UI блоки)
+│   ├── navigation/   # Навигация
+│   └── onboarding/   # Виджеты онбординга
+│
+├── features/         # Бизнес-логика и функциональности
+│   ├── auth/         # Авторизация
+│   └── onboarding/   # Логика онбординга
+│
+├── entities/         # Бизнес-сущности
+│   ├── auth/         # Сущность авторизации
+│   └── onboarding/   # Сущность онбординга
+│
+└── shared/           # Переиспользуемые модули
+    ├── ui/           # UI компоненты (Button, Input и т.д.)
+    ├── lib/          # Утилиты (i18n)
+    └── api/          # API клиенты
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 Основные возможности
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 🔐 Авторизация и регистрация
+- Страница авторизации с формой входа
+- Регистрация новых пользователей
+- Социальные кнопки входа (Google, Apple)
+- Защита роутов — автоматический редирект неавторизованных пользователей
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 🎓 Онбординг
+Интерактивный онбординг из 6 вопросов:
+1. **Цель использования** — зачем пользователю ReadLevel
+2. **Частота чтения** — как часто читает сейчас
+3. **Уровень** — текущий уровень пользователя
+4. **Интересы** — что интересно читать (до 3 выборов)
+5. **Препятствия** — что мешает читать (до 2 выборов)
+6. **Время** — сколько времени готов уделять
+
+- Прогресс-бар с отображением текущего шага
+- Навигация "Назад" / "Далее"
+- Валидация ответов перед переходом
+- Сохранение ответов в localStorage
+
+### 🌐 Интернационализация
+- Поддержка русского и английского языков
+- Переключатель языка в интерфейсе
+- Автоматическое определение языка браузера
+
+## 🛠 Установка и запуск
+
+### Требования
+- Node.js 18+ 
+- npm или yarn
+
+### Установка зависимостей
+
+```bash
+npm install
 ```
+
+### Запуск в режиме разработки
+
+```bash
+npm run dev
+```
+
+Приложение будет доступно по адресу: `http://localhost:3000`
+
+### Сборка для production
+
+```bash
+npm run build
+```
+
+### Предпросмотр production сборки
+
+```bash
+npm run preview
+```
+
+### Линтинг
+
+```bash
+npm run lint
+```
+
+## 📝 Скрипты
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Запуск dev-сервера с hot-reload |
+| `npm run build` | Сборка проекта для production |
+| `npm run preview` | Предпросмотр production сборки |
+| `npm run lint` | Проверка кода линтером |
+
+## 🏗 Архитектура FSD
+
+Проект следует принципам **Feature-Sliced Design**:
+
+### Правила импортов
+- Слои могут импортировать только из слоев ниже по иерархии
+- Порядок слоев (сверху вниз): `app` → `routes` → `widgets` → `features` → `entities` → `shared`
+- Запрещены циклические зависимости
+
+### Алиасы путей
+
+Для удобства работы настроены алиасы:
+- `@app/*` → `src/app/*`
+- `@widgets/*` → `src/widgets/*`
+- `@features/*` → `src/features/*`
+- `@entities/*` → `src/entities/*`
+- `@shared/*` → `src/shared/*`
+
+### Описание слоев
+
+#### `app/`
+Инициализация приложения, провайдеры, конфигурация роутера.
+
+#### `routes/`
+Роуты TanStack Router. Компоненты страниц находятся непосредственно в файлах роутов.
+
+#### `widgets/`
+Крупные самостоятельные блоки интерфейса (Navigation, ProgressBar, QuestionCard и т.д.).
+
+#### `features/`
+Бизнес-логика и функциональности приложения (авторизация, онбординг).
+
+#### `entities/`
+Бизнес-сущности приложения (типы данных, константы).
+
+#### `shared/`
+Переиспользуемые модули:
+- `ui/` — UI компоненты (Button, Input, SocialButton)
+- `lib/` — утилиты (i18n)
+- `api/` — API клиенты
+
+## 🔒 Защита роутов
+
+Защищенные роуты автоматически проверяют авторизацию пользователя:
+
+- `/home` — требует авторизации
+- `/onboarding` — требует авторизации
+- `/about` — требует авторизации
+
+Неавторизованные пользователи автоматически перенаправляются на `/auth`.
+
+## 💾 Хранение данных
+
+Временное хранение данных реализовано через `localStorage`:
+
+- `isAuthenticated` — флаг авторизации
+- `userEmail` — email пользователя
+- `isNewUser` — флаг нового пользователя
+- `onboarding_answers` — ответы онбординга
+
+> ⚠️ **Примечание**: В production версии данные будут храниться на бэкенде через API.
+
+## 🎨 Стилизация
+
+Проект использует **Tailwind CSS 4** для стилизации:
+- Темная цветовая схема (gray-900, gray-800)
+- Акцентный цвет: blue-600
+- Адаптивный дизайн (mobile-first)
+- Кастомные компоненты в `shared/ui`
+
+## 🌍 Поддерживаемые языки
+
+- 🇷🇺 Русский
+- 🇬🇧 English
+
+Языки можно переключать через компонент `LanguageSwitcher` в интерфейсе.
+
+## 📦 Основные зависимости
+
+```json
+{
+  "react": "^19.2.0",
+  "react-dom": "^19.2.0",
+  "@tanstack/react-router": "^1.145.11",
+  "@tanstack/react-query": "^5.90.16",
+  "typescript": "~5.9.3",
+  "tailwindcss": "^4.1.18",
+  "i18next": "^25.7.4"
+}
+```
+
+## 🚧 TODO
+
+- [ ] Интеграция с бэкенд API
+- [ ] Реальная авторизация через API
+- [ ] Отправка данных онбординга на сервер
+- [ ] Профиль пользователя
+- [ ] Библиотека книг
+- [ ] Отслеживание прогресса чтения
+
+## 📄 Лицензия
+
+Проект является приватным.
+
+## 👥 Разработка
+
+Проект разработан с использованием современных практик разработки:
+- TypeScript для типобезопасности
+- ESLint для проверки кода
+- Feature-Sliced Design для организации кода
+- Компонентный подход React
+
+---
+
+**ReadLevel** — развивайся через чтение 📖

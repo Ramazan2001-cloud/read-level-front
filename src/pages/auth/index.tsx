@@ -11,32 +11,32 @@ import {
 import { Button, Input, SocialButton, LanguageSwitcher } from '@shared/ui'
 
 export const AuthPage = () => {
-	const { t } = useTranslation()
-	const [email, setEmail] = useState('')
-	const [password, setPassword] = useState('')
-	const [showPassword, setShowPassword] = useState(false)
-	const [error, setError] = useState('')
-	const navigate = useNavigate()
+	const { t } = useTranslation();
+	const [email, setEmail] = useState('');
+	const [password, setPassword] = useState('');
+	const [showPassword, setShowPassword] = useState(false);
+	const [error, setError] = useState('');
+	const navigate = useNavigate();
 
 	const handleSubmit = (e: React.FormEvent) => {
-		e.preventDefault()
-		setError('')
+		e.preventDefault();
+		setError('');
 
 		if (!email || !password) {
-			setError(t('auth.fillAllFields'))
-			return
+			setError(t('auth.fillAllFields'));
+			return;
 		}
 
 		// Временная имитация авторизации
 		// TODO: Здесь будет реальная логика авторизации через API
-		console.log('Авторизация:', { email, password })
+		console.log('Авторизация:', { email, password });
 
 		// Сохраняем в localStorage для имитации авторизованного пользователя
-		localStorage.setItem('isAuthenticated', 'true')
-		localStorage.setItem('userEmail', email)
+		localStorage.setItem('isAuthenticated', 'true');
+		localStorage.setItem('userEmail', email);
 
 		// Перенаправляем на главную страницу приложения
-		navigate({ to: '/home' })
+		navigate({ to: '/home' });
 	}
 
 	return (
